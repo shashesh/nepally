@@ -21,6 +21,16 @@ created: 2026-12-31
 
 The app uses none of the APIs that React Native 0.87 and 0.88 removed: no deep `react-native/Libraries` imports, `InteractionManager`, `ImageBackground`, `Modal` `animated`, or boolean `keyboardShouldPersistTaps`.
 
+## Checked on an Android emulator
+
+A native release build with R8 on was built locally on 2026-12-31 and run on an Android 16 emulator, signed out. It starts without a crash. The welcome, sign-up and login screens open, the keyboard does not cover the sign-up fields, and a wrong login gets the right error back from staging. Nothing behind the login was checked.
+
+To build locally on Windows, use a clone at a short path such as `C:\n58`, and add this line to the end of the generated `android/app/build.gradle`. Otherwise gesture-handler's native build fails with a `ninja: error: mkdir(...)` message, because its folder paths are too long.
+
+```groovy
+android.externalNativeBuild.cmake.buildStagingDirectory = file("C:/n58/x")
+```
+
 ## Device checks
 
 Expo Go for SDK 58 covers the first group. The second needs a new development or preview build, because the native code changed.
@@ -44,6 +54,7 @@ New build, on both platforms:
 
 ## Follow-ups (out of scope)
 
+- The logo on the mobile welcome screen is broken: "Nepally" wraps onto two lines in a circle sized for "NUSA". It is older than this upgrade.
 - Move the post photo viewer off `PanGestureHandler` / `PinchGestureHandler` to the current gesture API.
 - `eslint.config.mjs` and `apps/web/eslint.config.mjs` still set `react.version` to `19.2.3`. It changes no lint result today.
 - SDK 59 was in beta on 2026-12-31. Decide after launch.
