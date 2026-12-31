@@ -5,6 +5,7 @@ import {
   TextInput,
   View,
   type LayoutChangeEvent,
+  type TextInputInstance,
   type TextInputProps,
 } from 'react-native';
 import { colors } from '../../styles/colors';
@@ -18,7 +19,7 @@ interface ListingFormFieldProps extends Omit<TextInputProps, 'style'> {
   error?: string;
   /** Reports where the field sits in the form, so a failed submit can scroll to it. */
   onSectionLayout?: (event: LayoutChangeEvent) => void;
-  ref?: React.Ref<TextInput>;
+  ref?: React.Ref<TextInputInstance>;
 }
 
 /** One labelled text input of the create/edit listing form, with its error below. */

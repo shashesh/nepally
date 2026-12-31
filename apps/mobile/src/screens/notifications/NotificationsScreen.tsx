@@ -285,7 +285,7 @@ export function NotificationsScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
 
       {loading && (
         <View style={styles.centered}>

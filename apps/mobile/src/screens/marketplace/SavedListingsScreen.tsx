@@ -141,7 +141,7 @@ export default function SavedListingsScreen() {
         contentContainerStyle={styles.grid}
         columnWrapperStyle={styles.row}
         ListHeaderComponent={
-          error ? <MarketplaceErrorState message={error} onRetry={onRefresh} compact /> : null
+          error ? <MarketplaceErrorState message={error} onRetry={onRefresh} compact /> : undefined
         }
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[warmAccent.warm]} />

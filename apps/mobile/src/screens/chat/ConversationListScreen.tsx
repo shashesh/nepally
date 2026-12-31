@@ -110,7 +110,7 @@ export default function ConversationListScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
 
       <FlatList
         data={conversations}
@@ -123,7 +123,7 @@ export default function ConversationListScreen() {
             tintColor={colors.primary.main}
           />
         }
-        ListEmptyComponent={loading ? null : renderEmptyState}
+        ListEmptyComponent={loading ? undefined : renderEmptyState}
         contentContainerStyle={conversations.length === 0 ? styles.emptyList : undefined}
       />
     </SafeAreaView>

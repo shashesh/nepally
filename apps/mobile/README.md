@@ -104,17 +104,17 @@ src/
 
 ### Tech Stack
 
-- **React**: 19.2.3
-- **React Native**: 0.86.3
-- **Expo**: SDK 57
+- **React**: 19.3.0
+- **React Native**: 0.88.2
+- **Expo**: SDK 58
 - **Navigation**: React Navigation v7
 - **State Management**: React Context + Hooks
 - **Backend**: Supabase (PostgreSQL)
 - **Storage**: AsyncStorage; on iOS/Android the auth session is encrypted with a key held in `expo-secure-store` (`src/services/auth/secureSessionStorage.ts`); the `npm run web` build keeps it in browser storage (`secureSessionStorage.web.ts`)
 - **Icons**: Expo Vector Icons
-- **TypeScript**: 7.0.x (Full type safety)
+- **TypeScript**: 7.1.x (Full type safety)
 
-> **Note:** Both mobile and web apps use React 19.2.3 for consistency across the monorepo.
+> **Note:** Both mobile and web apps use React 19.3.0 for consistency across the monorepo.
 
 ## Features Implemented (Phase 1)
 

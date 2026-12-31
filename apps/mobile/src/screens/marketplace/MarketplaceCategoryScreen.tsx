@@ -358,7 +358,7 @@ export default function MarketplaceCategoryScreen() {
               <MarketplaceErrorState message={loadMoreError} onRetry={retryLoadMore} compact />
             ) : loadingMore ? (
               <ActivityIndicator style={styles.loadingMore} color={colors.primary.main} />
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
             error ? (

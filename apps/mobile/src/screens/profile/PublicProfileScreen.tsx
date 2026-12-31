@@ -221,7 +221,7 @@ export default function PublicProfileScreen(): React.ReactElement {
   if (loading) {
     return (
       <SafeAreaView style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
+        <StatusBar barStyle="dark-content" />
         <View style={styles.centered}>
           <ActivityIndicator size="large" color={colors.primary.main} />
         </View>
@@ -233,7 +233,7 @@ export default function PublicProfileScreen(): React.ReactElement {
   if (error || !profileUser) {
     return (
       <SafeAreaView style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
+        <StatusBar barStyle="dark-content" />
         <View style={styles.centered}>
           <Text style={styles.errorText}>{error || 'Profile not found.'}</Text>
         </View>
@@ -540,7 +540,7 @@ export default function PublicProfileScreen(): React.ReactElement {
   // ── Render ──────────────────────────────────
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary.main} />
+      <StatusBar barStyle="light-content" />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         {/* Banner — gradient block behind avatar */}
         <View style={styles.banner} />

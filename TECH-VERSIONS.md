@@ -10,27 +10,27 @@ This document serves as the single source of truth for all technology versions u
 
 | Package       | Version | Location          | Notes                                                                         |
 | ------------- | ------- | ----------------- | ----------------------------------------------------------------------------- |
-| **react**     | 19.2.3  | Both mobile & web | Unified version across platforms; exact match required by React Native 0.86.3 |
-| **react-dom** | 19.2.3  | Web only          | Matches React version                                                         |
+| **react**     | 19.3.0  | Both mobile & web | Unified version across platforms; exact match required by React Native 0.88.2 |
+| **react-dom** | 19.3.0  | Web only          | Matches React version                                                         |
 
 ### Mobile App (`apps/mobile`)
 
-| Package                            | Version  | Notes                                                                       |
-| ---------------------------------- | -------- | --------------------------------------------------------------------------- |
-| **react-native**                   | 0.86.3   | Ships with Expo SDK 57                                                      |
-| **expo**                           | ~57.0.23 | SDK 57; SDK 58 is out (see Deferred Upgrades)                               |
-| **@react-navigation/native**       | 7.x      | Navigation library                                                          |
-| **@react-navigation/bottom-tabs**  | 7.x      | Tab navigation                                                              |
-| **@react-navigation/native-stack** | 7.x      | Stack navigation                                                            |
-| **@nandorojo/galeria**             | ^3.0.3   | Full-screen photo viewer. Native: not in Expo Go, needs a development build |
+| Package                            | Version | Notes                                                                       |
+| ---------------------------------- | ------- | --------------------------------------------------------------------------- |
+| **react-native**                   | 0.88.2  | Ships with Expo SDK 58                                                      |
+| **expo**                           | ~58.1.5 | SDK 58                                                                      |
+| **@react-navigation/native**       | 7.x     | Navigation library                                                          |
+| **@react-navigation/bottom-tabs**  | 7.x     | Tab navigation                                                              |
+| **@react-navigation/native-stack** | 7.x     | Stack navigation                                                            |
+| **@nandorojo/galeria**             | ^3.0.3  | Full-screen photo viewer. Native: not in Expo Go, needs a development build |
 
 ### Web App (`apps/web`)
 
-| Package                                                              | Version | Notes                                                                                                                                                                                                |
-| -------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **next**                                                             | 16.5.x  | Turbopack; works with React 19.2.3                                                                                                                                                                   |
-| **eslint-config-next**                                               | 16.x    | Flat config, exported as a config array; requires ESLint >= 9                                                                                                                                        |
-| **@mantine/core / hooks / form / notifications / modals / dropzone** | 8.3.x   | All on one version; 9.x is unblocked by React 19.2.3 but ships as its own PR (see Deferred Upgrades). `dropzone` arrived with the web UI overhaul's `ImageUploader` and pulls in `react-dropzone` 15 |
+| Package                                                              | Version | Notes                                                                                                                                                                                               |
+| -------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **next**                                                             | 16.5.x  | Turbopack; works with React 19.3.0                                                                                                                                                                  |
+| **eslint-config-next**                                               | 16.x    | Flat config, exported as a config array; requires ESLint >= 9                                                                                                                                       |
+| **@mantine/core / hooks / form / notifications / modals / dropzone** | 8.3.x   | All on one version; 9.x is unblocked by React 19.2+ but ships as its own PR (see Deferred Upgrades). `dropzone` arrived with the web UI overhaul's `ImageUploader` and pulls in `react-dropzone` 15 |
 
 ### Shared Package (`packages/shared`)
 
@@ -41,13 +41,13 @@ This document serves as the single source of truth for all technology versions u
 
 ## Backend & Services
 
-| Service                   | Version/Plan                        | Notes                                                                                                                                                                                                                                                                           |
-| ------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Supabase**              | Latest                              | Backend, database, auth, storage                                                                                                                                                                                                                                                |
-| **@supabase/supabase-js** | ^2.x (2.116+)                       | Client SDK                                                                                                                                                                                                                                                                      |
-| **PostgreSQL**            | 17.6.x                              | Via Supabase (remote on 17 GA; local `config.toml` `major_version` synced to 17 on 2026-06-07)                                                                                                                                                                                  |
-| **Node.js**               | ^22.13.0 \|\| ^24.3.0 \|\| >=25.0.0 | The 22 floor dates from 2026-09-11 (@supabase/supabase-js 2.116 declares `engines.node >=22`). React Native 0.86.3 and Metro 0.84 (Expo SDK 57) accept only `^20.19.4 \|\| ^22.13.0 \|\| ^24.3.0 \|\| >=25`, so 22.0–22.12, 23.x and 24.0–24.2 are out. CI and `.nvmrc` run 24. |
-| **npm**                   | >=10.0.0                            | Package manager                                                                                                                                                                                                                                                                 |
+| Service                   | Version/Plan                        | Notes                                                                                                                                                                                                                                                     |
+| ------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Supabase**              | Latest                              | Backend, database, auth, storage                                                                                                                                                                                                                          |
+| **@supabase/supabase-js** | ^2.x (2.116+)                       | Client SDK                                                                                                                                                                                                                                                |
+| **PostgreSQL**            | 17.6.x                              | Via Supabase (remote on 17 GA; local `config.toml` `major_version` synced to 17 on 2026-06-07)                                                                                                                                                            |
+| **Node.js**               | ^22.13.0 \|\| ^24.3.0 \|\| >=26.0.0 | The 22 floor dates from 2026-09-11 (@supabase/supabase-js 2.116 declares `engines.node >=22`). React Native 0.88.2 (Expo SDK 58) accepts only `^22.13.0 \|\| ^24.3.0 \|\| >=26`, so 22.0–22.12, 23.x, 24.0–24.2 and 25.x are out. CI and `.nvmrc` run 24. |
+| **npm**                   | >=10.0.0                            | Package manager                                                                                                                                                                                                                                           |
 
 ## Development Tools
 
@@ -61,31 +61,31 @@ This document serves as the single source of truth for all technology versions u
 
 ## Testing Stack
 
-| Tool                              | Version | Location            | Notes                                                                                 |
-| --------------------------------- | ------- | ------------------- | ------------------------------------------------------------------------------------- |
-| **vitest**                        | ^4.1.12 | Root / web / shared | Unit test runner for web and shared                                                   |
-| **@vitest/coverage-v8**           | ^4.1.12 | Root                | Coverage provider for Vitest                                                          |
-| **jest**                          | ^29.7.0 | apps/mobile         | Unit test runner for mobile (jest-expo 57 still depends on jest 29)                   |
-| **jest-expo**                     | ~57.0.5 | apps/mobile         | Expo preset for Jest                                                                  |
-| **@testing-library/react-native** | ^13.3.3 | apps/mobile         | Hook/component testing utilities                                                      |
-| **@testing-library/react**        | ^16.2.0 | apps/web            | Hook/component testing utilities                                                      |
-| **@testing-library/dom**          | ^10.4.1 | apps/web            | Required peer of @testing-library/react 16                                            |
-| **jsdom**                         | ^29.1.1 | apps/web            | Browser-like test environment for web                                                 |
-| **@playwright/test**              | ^1.49.0 | apps/web            | E2E (runs against a production build — see playwright.config.ts)                      |
-| **@axe-core/playwright**          | ^4.13.0 | apps/web            | Axe scans in the visual projects; known violations in `e2e/visual/a11y-baseline.json` |
-| **culori**                        | ^4.0.2  | apps/web            | Colour maths for token contrast and theme-sync tests                                  |
+| Tool                              | Version  | Location            | Notes                                                                                 |
+| --------------------------------- | -------- | ------------------- | ------------------------------------------------------------------------------------- |
+| **vitest**                        | ^4.1.12  | Root / web / shared | Unit test runner for web and shared                                                   |
+| **@vitest/coverage-v8**           | ^4.1.12  | Root                | Coverage provider for Vitest                                                          |
+| **jest**                          | ^30.5.2  | apps/mobile         | Unit test runner for mobile; stays on the major that jest-expo uses                   |
+| **jest-expo**                     | ~58.0.18 | apps/mobile         | Expo preset for Jest                                                                  |
+| **@testing-library/react-native** | ^13.3.3  | apps/mobile         | Hook/component testing utilities                                                      |
+| **@testing-library/react**        | ^16.2.0  | apps/web            | Hook/component testing utilities                                                      |
+| **@testing-library/dom**          | ^10.4.1  | apps/web            | Required peer of @testing-library/react 16                                            |
+| **jsdom**                         | ^29.1.1  | apps/web            | Browser-like test environment for web                                                 |
+| **@playwright/test**              | ^1.49.0  | apps/web            | E2E (runs against a production build — see playwright.config.ts)                      |
+| **@axe-core/playwright**          | ^4.13.0  | apps/web            | Axe scans in the visual projects; known violations in `e2e/visual/a11y-baseline.json` |
+| **culori**                        | ^4.0.2   | apps/web            | Colour maths for token contrast and theme-sync tests                                  |
 
 ## Why These Versions?
 
-### React 19.2.3 (Both Mobile & Web — exact pin)
+### React 19.3.0 (Both Mobile & Web — exact pin)
 
-- **Decision Date:** 2026-02-12 (19.1.4); moved to 19.2.3 with the Expo SDK 57 migration
+- **Decision Date:** 2026-02-12 (19.1.4); moved to 19.2.3 with Expo SDK 57 and to 19.3.0 with Expo SDK 58
 - **Reason:** Both mobile and web use the exact same React version to avoid workspace conflicts and duplicate-React issues. Enforced via root `overrides`.
-- **Why exact:** React Native bundles its own `react-native-renderer` and enforces an **exact** React version match at runtime (`Incompatible React versions` error). React Native 0.86.3 ships renderer 19.2.3. Change React only together with an Expo SDK upgrade, to that SDK's `facebookReactVersion` (see `https://api.expo.dev/v2/versions/latest`).
+- **Why exact:** React Native bundles its own `react-native-renderer` and enforces an **exact** React version match at runtime (`Incompatible React versions` error). React Native 0.88.2 ships renderer 19.3.0. Change React only together with an Expo SDK upgrade, to that SDK's `facebookReactVersion` (see `https://api.expo.dev/v2/versions/latest`).
 
 ### Next.js 16 (upgraded from 15, 2026-06-05)
 
-- **Reason:** Next 16 (Turbopack) builds and runs cleanly against the pinned React 19.2.3 — the earlier 16.x build failures are resolved. Verified: production build of all routes, plus the full unit + E2E suites.
+- **Reason:** Next 16 (Turbopack) builds and runs cleanly against the pinned React — the earlier 16.x build failures are resolved. Verified: production build of all routes, plus the full unit + E2E suites.
 - **Historical note:** The project previously pinned Next 15.5.12 because an early Next 16 + React 19 combination failed during build (`Cannot read properties of undefined (reading 'ReactCurrentDispatcher')`). That is no longer the case.
 - **Patch level:** on 16.5.x since 2026-12-31 (16.3.4 → 16.5.3, for security advisories
   that cover every 16.x up to 16.4.4). The range floor is `^16.5.3`, so an install can't
@@ -153,6 +153,20 @@ This document serves as the single source of truth for all technology versions u
   bump (native 7.4.1, bottom-tabs / native-stack 7.19.2); package.json ranges
   unchanged.
 
+### Expo SDK 58 (upgraded from 57, 2026-12-31)
+
+- **Reason:** the store versions of Expo Go run only the latest SDK, and moving before the first store build avoids repeating the device checks later.
+- **Ships:** React Native 0.88.2, React 19.3.0, Jest 30.
+- **React Native's strict TypeScript API is the default.** What that means for our code:
+  - Refs use instance types: `useRef<ScrollViewInstance>(null)`, not `useRef<ScrollView>(null)`. The same goes for `ViewInstance` and `TextInputInstance`.
+  - List slots such as `ListFooterComponent` take `undefined` for "nothing", not `null`.
+  - `ViewToken` is now `ListViewToken`.
+- **`StatusBar` has no `backgroundColor`.** Android draws edge to edge, so the prop already did nothing. The screen behind the bar gives it its colour.
+- **`measureLayout` needs a ref, not a `findNodeHandle` number.** React Native ignores the number and only logs an error in development. That had quietly broken the post screen's Comment button.
+- **R8 is on by default in Android release builds.** A class that is reached only by reflection can be stripped, and that shows up only in a release build. Test release builds, not just development ones.
+- **npm advisories:** the upgrade did not clear them, as an earlier version of this document expected. On 2026-12-31 the total went from 21 to 29, none critical, because Jest 30 brings its own copies of `glob`, `minimatch` and `parse5`. With `npm audit --omit=dev` it went from 12 to 3 (`minimatch` in the Expo CLI's `@expo/fingerprint`). All of them are in build, test or lint tooling, and wait on upstream releases.
+- **Plan:** `docs/plans/active/2026-12-31-expo-sdk-58-migration.md`
+
 ### Expo SDK 57 (upgraded from 54)
 
 - **Reason:** Expo Go in the app stores only runs the latest SDK; SDK 54 stopped opening in store Expo Go.
@@ -168,11 +182,9 @@ This document serves as the single source of truth for all technology versions u
 
 These are intentionally held and should be done as dedicated efforts:
 
-| Upgrade                   | Blocked by / Reason                                                                                                                                                                                                                                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expo SDK 58**           | Major upgrade, needs its own PR and a device check. The npm advisories left after the 2026-12-31 security bump (`glob` and `minimatch` in the Expo CLI, `parse5` in jest-expo's jsdom) are fixed only there; they sit in build and test tooling. Four low ones in `markdownlint-cli2` (`katex`) have no fix yet |
-| **Mantine 9**             | Unblocked by React 19.2.3; ships as its own PR after the web UI overhaul (see that plan's "After the overhaul — Mantine 9")                                                                                                                                                                                     |
-| **jest / @types/jest 30** | jest-expo 57 still depends on jest 29 (`babel-jest`, `@jest/globals` `^29.2.1`); moves when a jest-expo release does                                                                                                                                                                                            |
+| Upgrade       | Blocked by / Reason                                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Mantine 9** | Unblocked by React 19.2+; ships as its own PR after the web UI overhaul (see that plan's "After the overhaul — Mantine 9") |
 
 ## Version Update Policy
 
@@ -206,22 +218,22 @@ These are intentionally held and should be done as dedicated efforts:
 ```json
 {
   "overrides": {
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   }
 }
 ```
 
-This ensures React 19.2.3 is used throughout the entire monorepo, overriding any peer dependency requirements.
+This ensures React 19.3.0 is used throughout the entire monorepo, overriding any peer dependency requirements.
 
 ### Mobile package.json
 
 ```json
 {
   "dependencies": {
-    "react": "19.2.3",
-    "react-native": "0.86.3",
-    "expo": "~57.0.23"
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "expo": "~58.1.5"
   }
 }
 ```
@@ -231,8 +243,8 @@ This ensures React 19.2.3 is used throughout the entire monorepo, overriding any
 ```json
 {
   "dependencies": {
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
     "next": "^16.5.3"
   },
   "devDependencies": {
@@ -319,16 +331,16 @@ npm install --save-dev @types/react@^19 @types/react-dom@^19
 ### Symptom: "Incompatible React versions" at runtime (mobile)
 
 **Cause:** React was bumped away from the version React Native's bundled
-`react-native-renderer` requires (19.2.3 for React Native 0.86.3).
+`react-native-renderer` requires (19.3.0 for React Native 0.88.2).
 
-**Solution:** Keep React pinned at 19.2.3 (root `overrides`). Change it only as
+**Solution:** Keep React pinned at 19.3.0 (root `overrides`). Change it only as
 part of an Expo SDK upgrade, to that SDK's React version.
 
 ## References
 
 - [React 19 Release Notes](https://react.dev/blog/2024/12/05/react-19)
 - [Next.js Documentation](https://nextjs.org/docs)
-- [Expo SDK 57 changelog](https://expo.dev/changelog/sdk-57)
+- [Expo SDK 58 changelog](https://expo.dev/changelog/sdk-58)
 - [React Native blog (release notes)](https://reactnative.dev/blog)
 
 ---

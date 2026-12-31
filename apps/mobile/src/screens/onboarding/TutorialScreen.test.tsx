@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, type ViewToken } from 'react-native';
+import { FlatList, type ListViewToken } from 'react-native';
 import { act, fireEvent, render, waitFor, type RenderResult } from '@testing-library/react-native';
 import { TutorialScreen } from './TutorialScreen';
 
@@ -25,7 +25,7 @@ function showCard(screen: RenderResult, index: number) {
   const list = screen.UNSAFE_getByType(FlatList);
   act(() => {
     list.props.onViewableItemsChanged({
-      viewableItems: [{ index } as ViewToken],
+      viewableItems: [{ index } as ListViewToken],
       changed: [],
     });
   });

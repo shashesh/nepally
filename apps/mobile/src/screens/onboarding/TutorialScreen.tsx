@@ -4,7 +4,7 @@ import {
   StyleSheet,
   StatusBar,
   FlatList,
-  ViewToken,
+  ListViewToken,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -55,7 +55,7 @@ export function TutorialScreen() {
   // FlatList throws if onViewableItemsChanged changes identity, so this must stay stable
   // (it only uses the state setter, hence the empty deps).
   const onViewableItemsChanged = useCallback(
-    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
+    ({ viewableItems }: { viewableItems: ListViewToken[] }) => {
       if (viewableItems.length > 0) {
         setCurrentIndex(viewableItems[0].index || 0);
       }
@@ -101,7 +101,7 @@ export function TutorialScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
 
       <View style={styles.content}>
         {/* Tutorial Cards */}

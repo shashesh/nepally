@@ -49,7 +49,7 @@ import { WelcomeScreen } from './WelcomeScreen';
 describe('WelcomeScreen', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   });
 
   it('navigates to signup and login', () => {

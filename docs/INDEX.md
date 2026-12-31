@@ -62,6 +62,7 @@ Plan and spec status lives in each file's frontmatter, not here — one source, 
 
 - [plans/_template.md](plans/_template.md) — template for new implementation plans
 - [plans/active/2026-09-18-production-launch.md](plans/active/2026-09-18-production-launch.md) — 12-week production launch (public launch Mar 16, 2027): prod environment, store compliance, monitoring, support operations, six launch markets, week-by-week tracker
+- [plans/active/2026-12-31-expo-sdk-58-migration.md](plans/active/2026-12-31-expo-sdk-58-migration.md) — Expo SDK 57 → 58 migration (React Native 0.88, React 19.3): code done, device checks left
 - [plans/active/mobile-usability-security-hardening.md](plans/active/mobile-usability-security-hardening.md) — mobile usability and security hardening
 - [plans/active/phase1-remediation-checklist.md](plans/active/phase1-remediation-checklist.md) — live tracker for Phase 1 post-audit remediation (security, moderation, notifications, auth)
 

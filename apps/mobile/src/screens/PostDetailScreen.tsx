@@ -15,9 +15,10 @@ import {
   Modal,
   Pressable,
   Animated,
-  findNodeHandle,
   useAnimatedValue,
   useWindowDimensions,
+  type ScrollViewInstance,
+  type ViewInstance,
 } from 'react-native';
 import { Image } from 'expo-image';
 import {
@@ -305,8 +306,8 @@ export default function PostDetailScreen() {
   const route = useRoute<DetailRouteProp>();
   const navigation = useNavigation<NativeStackNavigationProp<ProfileRoutesParamList, 'PostDetail'>>();
   const { postId } = route.params;
-  const scrollViewRef = useRef<ScrollView>(null);
-  const commentsRef = useRef<View>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
+  const commentsRef = useRef<ViewInstance>(null);
   const { width: viewportWidth, height: viewportHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const keyboardPadding = useAnimatedValue(0);
@@ -357,7 +358,7 @@ export default function PostDetailScreen() {
   const [lightboxIsZoomed, setLightboxIsZoomed] = useState(false);
   const [reactionVisible, setReactionVisible] = useState(false);
   const lightboxChromeHideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lightboxScrollRef = useRef<ScrollView>(null);
+  const lightboxScrollRef = useRef<ScrollViewInstance>(null);
 
   const userId = user?.id;
   const isLevel0 = user?.trust_level === TrustLevel.NEW;
@@ -766,7 +767,7 @@ export default function PostDetailScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['left', 'right']}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
       <Animated.View style={[styles.container, { paddingBottom: keyboardPadding }]}>
 
         <ScrollView
@@ -951,10 +952,8 @@ export default function PostDetailScreen() {
                 style={styles.actionButton}
                 onPress={() => {
                   if (!scrollViewRef.current) return;
-                  const scrollViewNode = findNodeHandle(scrollViewRef.current);
-                  if (!scrollViewNode) return;
                   commentsRef.current?.measureLayout(
-                    scrollViewNode,
+                    scrollViewRef.current,
                     (_x: number, y: number) => {
                       scrollViewRef.current?.scrollTo({ y, animated: true });
                     },

@@ -93,7 +93,7 @@ export function AccountRestoreScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
       <View style={styles.content}>
         <Text style={styles.title} accessibilityRole="header">
           {beingDeleted

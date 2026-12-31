@@ -74,7 +74,7 @@ export function LocationPermissionScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
 
       <View style={styles.content}>
         {/* Illustration */}

@@ -872,7 +872,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
 
       {/* Top Navigation */}
       <View style={styles.header}>
@@ -977,7 +977,7 @@ export default function HomeScreen() {
               <View style={styles.feedFooterLoader}>
                 <ActivityIndicator size="small" color={colors.primary.main} />
               </View>
-            ) : null
+            ) : undefined
           }
         />
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
-import { Alert, StyleSheet } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import PostDetailScreen from './PostDetailScreen';
 import { Image } from 'expo-image';
 import {
@@ -297,6 +297,33 @@ describe('PostDetailScreen data loading', () => {
     await waitFor(() => {
       expect(screen.getByText('No comments yet. Be the first to comment!')).toBeTruthy();
     });
+  });
+
+  it('scrolls to the comments when Comment is pressed', async () => {
+    const measureLayout = jest.spyOn(
+      View.prototype as unknown as {
+        measureLayout: (relativeTo: unknown, onSuccess: (x: number, y: number) => void) => void;
+      },
+      'measureLayout'
+    );
+    measureLayout.mockImplementation((_relativeTo, onSuccess) => onSuccess(0, 640));
+    const scrollTo = ScrollView.prototype.scrollTo as jest.Mock;
+    scrollTo.mockClear();
+
+    try {
+      const screen = render(<PostDetailScreen />);
+      await waitFor(() => {
+        expect(screen.getByText('Comment')).toBeTruthy();
+      });
+
+      fireEvent.press(screen.getByText('Comment'));
+
+      // React Native ignores a numeric node handle here, so it has to be the scroll view itself.
+      expect(measureLayout.mock.calls[0][0]).toBeInstanceOf(ScrollView);
+      expect(scrollTo).toHaveBeenCalledWith({ y: 640, animated: true });
+    } finally {
+      measureLayout.mockRestore();
+    }
   });
 
   it('shows "Post not found" instead of the previous post when the new postId is missing', async () => {
