@@ -96,7 +96,7 @@ Only one week is `In Progress` at a time. Update the row when a week starts and 
 
 | Week | Dates     | Theme                                     | Status      | Notes                                                                      |
 | ---- | --------- | ----------------------------------------- | ----------- | -------------------------------------------------------------------------- |
-| W0   | Jan 1–3   | Long-lead accounts and paperwork          | In Progress |                                                                            |
+| W0   | Jan 1–3   | Long-lead accounts and paperwork          | Not Started |                                                                            |
 | W1   | Jan 4–10  | Production environment                    | Not Started |                                                                            |
 | W2   | Jan 11–17 | Observability                             | Not Started |                                                                            |
 | W3   | Jan 18–24 | Store compliance                          | Not Started |                                                                            |
