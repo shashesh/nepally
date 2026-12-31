@@ -4,15 +4,17 @@ status: in-progress
 created: 2026-09-18
 ---
 
-# Production Launch Plan (Sep 21 – Dec 13, 2026)
+# Production Launch Plan (Jan 4 – Mar 28, 2027)
 
-**Goal:** Nepally is live and open to public signups in six markets by **Tuesday, December 1, 2026**:
+**Goal:** Nepally is live and open to public signups in six markets by **Tuesday, March 16, 2027**:
 
 - web at `nepally.us`
 - Android on Google Play
 - iOS on the App Store (it may trail web and Android by a few days if App Review needs another round)
 
 It is monitored and supported by one person. Every kind of failure has a rehearsed rollback or containment path (see [Rollback toolkit](#support-and-incident-operations)).
+
+**Re-dated 2026-12-31.** The first schedule (Sep 21 – Dec 13, 2026, launch Dec 1) stopped after October 2, with W0 still open. Every date moved by exactly 15 weeks, so weekdays and gaps are the same. Scope and order did not change.
 
 **Owner:** Shashesh (solo).
 
@@ -31,33 +33,30 @@ It is monitored and supported by one person. Every kind of failure has a rehears
    - People stay signed in on a device until they sign out. There is no inactivity timeout and no maximum session age.
    - Access tokens stay short-lived (1 hour) and refresh silently. Refresh tokens rotate on every use.
    - Sensitive actions ask you to confirm who you are again: deleting the account, or changing email or password. Email accounts re-enter the password; Google and Apple accounts redo their provider sign-in.
-   - This replaces the March mobile plan's 30-minute inactivity timeout and 30-day maximum age. The mobile app enforces those today (`apps/mobile/src/contexts/AuthContext.tsx`). Removing them ships in its own PR, before W1.
+   - This replaces the March mobile plan's 30-minute inactivity timeout and 30-day maximum age. The mobile app no longer enforces them (PR #75, 2026-09-19).
    - The web app already behaves this way.
 
-## Where things stand (verified 2026-09-18)
+## Where things stand (verified 2026-12-31)
 
-- **Built:** feed, posts, likes/comments/saves, chat, events, marketplace with promotions (web checkout), web search, profiles, the `/moderation` queue, draft legal pages. CI is green.
+- **Built:** feed, posts, likes/comments/saves, chat, events, marketplace with promotions (web checkout), web search, profiles, in-app account deletion, the `/moderation` queue, draft legal pages. No code merged between 2026-10-02 and this check.
 - **Notifications:** the in-app UI, API and push pipeline exist, but live push delivery has not been validated. That happens in W3 (NOTIF-02).
-- **Domain:** `nepally.us` does not resolve (NXDOMAIN).
+- **Domain:** `nepally.us` does not resolve and has no registry record, so it is still unregistered.
 - **Database:** only `nusa-staging` exists (24 test accounts, last signup April 2026). There is no production database.
 - **Web deploy:** `deploy-vercel-prod.yml` has never run. Dev deploys run on every merge.
 - **Monitoring:** no error tracking or analytics in any app.
-- **Staging migrations:** `038_search_prefix_fix` is applied on `nusa-staging`, but its tracker row still has the timestamp version `20260918021920`. [migration-workflow.md](../../architecture/migration-workflow.md) still says the tracker ends at `037`.
+- **Staging migrations:** `001`–`052` are applied, and the tracker matches the repo.
+- **Account purge:** the hourly `purge-deleted-accounts` job has failed on every run on staging (2,206 times), because its secrets are not set. No account is waiting to be purged. The fix is the first check in W3.
+- **Dependencies:** `npm audit` listed 53 advisories, 4 of them critical. PR #118 clears the critical ones. Most of the rest need Expo SDK 58.
+- **Repository:** public on GitHub (it was private in September). `master` has no ruleset, and secret scanning and Dependabot are off. A pattern scan of the git history found no real secrets.
 - **Mobile builds:**
   - `apps/mobile/app.json` has no EAS project id (`eas init` not run), so push tokens cannot register in store builds.
   - `expo-updates` is not installed and there is no `updates.url` / `runtimeVersion`, so over-the-air (OTA) updates are not possible yet. `eas.json` names the channels, but nothing uses them.
-- **Store compliance gaps:**
-  - in-app account deletion: missing then, built since (2026-10-02). The checks that remain are in W3.
-  - no Sign in with Apple, although iOS offers Google sign-in
-- **Mobile promotion purchase is incomplete.** `PromoteListingScreen` asks `create-promotion-checkout` for a PaymentIntent. But the app has no Stripe SDK, so it never collects payment. It then polls for an activation that can never happen.
+- **Store compliance gaps:** no Sign in with Apple, although iOS offers Google sign-in. Account deletion is built; its remaining checks are in W3.
+- **Mobile promotion purchase:** removed from the app (W3). It never collected payment, because the app has no Stripe SDK. Promotions are bought on the web.
 - **Mobile dead ends:** "Coming Soon" alerts in Home search (`HomeScreen.tsx`) and on chat avatars (`ConversationItem.tsx`, `MessageThreadScreen.tsx`).
-- **Web UI overhaul:** done (2026-09-25). PRs 0–10c merged (#62–#94), including mobile parity with its shared logic and migration 040. Its open follow-ups (none launch-blocking) are listed at the end of the archived [plan](../../archive/plans/2026-09-14-web-ui-overhaul.md).
-- **Supabase security advisors:**
-  - Leaked-password protection is off.
-  - About 30 `SECURITY DEFINER` functions are executable by `anon` through `/rest/v1/rpc`. Most are trigger functions and error when called directly. Two live exposures matter:
-    - `increment_listing_views` / `increment_listing_contacts` let anyone inflate counters. Migration 017 revoked `PUBLIC`, but Supabase's explicit `anon` grant is still in the function ACL.
-    - `has_user_liked_post` is granted to both `PUBLIC` and `anon`, and reveals whether a given user liked a post.
-- **Web hardening:** `next.config.js` sets no security headers, and the service worker references a missing `/icon.png`.
+- **Web UI overhaul:** done (2026-09-25, PRs #62–#94). Its open follow-ups (none launch-blocking) are listed at the end of the archived [plan](../../archive/plans/2026-09-14-web-ui-overhaul.md).
+- **Supabase security advisors:** leaked-password protection is off. Migration 041 closed the two live function exposures on staging (`increment_listing_*` and `has_user_liked_post` are no longer callable by `anon`).
+- **Web hardening:** security headers and `/icon.png` are in place (W1).
 - **Older plans:** open items from [`phase1-remediation-checklist.md`](phase1-remediation-checklist.md) and all five steps of [`mobile-usability-security-hardening.md`](mobile-usability-security-hardening.md) are mapped into this plan in [Folded-in items](#folded-in-items).
 
 ## Launch markets
@@ -66,12 +65,12 @@ All six exist in `metro_areas` with ZIP coverage on staging. Prod is seeded in W
 
 | Market                 | Metro id         | Name in DB                                                       | ZIPs (staging) | Beta wave       |
 | ---------------------- | ---------------- | ---------------------------------------------------------------- | -------------- | --------------- |
-| Dallas–Fort Worth      | 19100            | Dallas-Fort Worth-Arlington                                      | 384            | Wave 1 (Oct 26) |
-| New York               | 35620            | New York-Newark-Jersey City                                      | 1047           | Wave 1 (Oct 26) |
-| Atlanta                | 12060            | Atlanta-Sandy Springs-Roswell                                    | 308            | Wave 2 (Nov 9)  |
-| Houston                | 26420            | Houston-Pasadena-The Woodlands                                   | 358            | Wave 2 (Nov 9)  |
-| San Francisco Bay Area | 41860 (+ 41940?) | San Francisco-Oakland-Fremont (+ San Jose-Sunnyvale-Santa Clara) | 227 (+108)     | Wave 2 (Nov 9)  |
-| Los Angeles            | 31080            | Los Angeles-Long Beach-Anaheim                                   | 621            | Wave 2 (Nov 9)  |
+| Dallas–Fort Worth      | 19100            | Dallas-Fort Worth-Arlington                                      | 384            | Wave 1 (Feb 8)  |
+| New York               | 35620            | New York-Newark-Jersey City                                      | 1047           | Wave 1 (Feb 8)  |
+| Atlanta                | 12060            | Atlanta-Sandy Springs-Roswell                                    | 308            | Wave 2 (Feb 22) |
+| Houston                | 26420            | Houston-Pasadena-The Woodlands                                   | 358            | Wave 2 (Feb 22) |
+| San Francisco Bay Area | 41860 (+ 41940?) | San Francisco-Oakland-Fremont (+ San Jose-Sunnyvale-Santa Clara) | 227 (+108)     | Wave 2 (Feb 22) |
+| Los Angeles            | 31080            | Los Angeles-Long Beach-Anaheim                                   | 621            | Wave 2 (Feb 22) |
 
 **Open question:** does "San Francisco" include San Jose (41940)? South Bay users are assigned to San Jose, not San Francisco. Recommendation: treat both as the Bay Area market and seed both.
 
@@ -79,41 +78,41 @@ Six markets is a lot of ground for one person. These keep it workable:
 
 - **Two beta waves.** DFW and New York first, then the other four two weeks later.
 - **One "metro champion" per market** before public launch. This is a volunteer who seeds content and welcomes new members.
-- **Seed every market before its wave opens.** Post a pinned welcome, real upcoming events (Tihar), and housing, job and help resources.
+- **Seed every market before its wave opens.** Post a pinned welcome, real upcoming events (Holi, Nepali New Year), and housing, job and help resources.
 - **Watch weekly active posters per metro** and put outreach where density lags.
 
 **The moderator role is global today.** A moderator sees every market's queue and reports and can ban any non-moderator user; `is_moderator` has no metro filter. Only give the role to champions you would trust across all six markets. Other champions seed and welcome without it. Metro-scoped moderation comes after launch.
 
 ## Payments on mobile
 
-Boosting a listing is a digital service used inside the app. Apple (guideline 3.1.1) and Google Play expect their own billing for that kind of purchase. For example, Meta passes Apple's fee on to advertisers who boost posts from its iOS app. On top of that, the current mobile flow never collects payment (see [Where things stand](#where-things-stand-verified-2026-09-18)).
+Boosting a listing is a digital service used inside the app. Apple (guideline 3.1.1) and Google Play expect their own billing for that kind of purchase. For example, Meta passes Apple's fee on to advertisers who boost posts from its iOS app. On top of that, the old mobile flow never collected payment (see [Where things stand](#where-things-stand-verified-2026-12-31)).
 
-- **v1.0:** promotions are **bought on the web** (Stripe Checkout, already built and working). On mobile, the Promote purchase flow is hidden. Promoted and sponsored items still **display** everywhere on mobile: badges, feed injection, sticky placement.
+- **v1.0:** promotions are **bought on the web** (Stripe Checkout, already built and working). On mobile, the Promote purchase flow is removed. Promoted and sponsored items still **display** everywhere on mobile: badges, feed injection, sticky placement.
 - **After approval:** revisit. Options are a link out to web checkout (currently allowed on the US storefront, but the court case is still in progress, so check at the time) or IAP through RevenueCat.
 
 ## Live tracker
 
 Only one week is `In Progress` at a time. Update the row when a week starts and when it ends.
 
-| Week | Dates        | Theme                                          | Status      | Notes                                  |
-| ---- | ------------ | ---------------------------------------------- | ----------- | -------------------------------------- |
-| W0   | Sep 18–20    | Long-lead accounts and paperwork               | In Progress |                                        |
-| W1   | Sep 21–27    | Production environment                         | Not Started |                                        |
-| W2   | Sep 28–Oct 4 | Observability                                  | Not Started |                                        |
-| W3   | Oct 5–11     | Store compliance                               | Not Started |                                        |
-| W4   | Oct 12–18    | Mobile polish, builds, closed test starts      | Not Started | Play 14-day clock must start by Oct 18 |
-| W5   | Oct 19–25    | Web feed polish, payments live, store listings | Not Started |                                        |
-| W6   | Oct 26–Nov 1 | Beta wave 1 (DFW, NYC)                         | Not Started |                                        |
-| W7   | Nov 2–8      | Beta fixes, web create flows                   | Not Started | Tihar season                           |
-| W8   | Nov 9–15     | Beta wave 2, App Store submission              | Not Started | Submit iOS by Nov 13                   |
-| W9   | Nov 16–22    | Hardening, runbook drills                      | Not Started |                                        |
-| W10  | Nov 23–29    | Release candidate, go/no-go                    | Not Started | Thanksgiving Nov 26                    |
-| W11  | Nov 30–Dec 6 | **Public launch Dec 1**                        | Not Started |                                        |
-| W12  | Dec 7–13     | Hypercare                                      | Not Started | Dec 14–20 is buffer                    |
+| Week | Dates     | Theme                                     | Status      | Notes                                                                      |
+| ---- | --------- | ----------------------------------------- | ----------- | -------------------------------------------------------------------------- |
+| W0   | Jan 1–3   | Long-lead accounts and paperwork          | Not Started |                                                                            |
+| W1   | Jan 4–10  | Production environment                    | Not Started |                                                                            |
+| W2   | Jan 11–17 | Observability                             | Not Started |                                                                            |
+| W3   | Jan 18–24 | Store compliance                          | Not Started |                                                                            |
+| W4   | Jan 25–31 | Mobile polish, builds, closed test starts | Not Started | Play 14-day clock must start by Jan 31                                     |
+| W5   | Feb 1–7   | Payments live, store listings             | Not Started |                                                                            |
+| W6   | Feb 8–14  | Beta wave 1 (DFW, NYC)                    | Not Started |                                                                            |
+| W7   | Feb 15–21 | Beta fixes, mobile accessibility          | Not Started |                                                                            |
+| W8   | Feb 22–28 | Beta wave 2, App Store submission         | Not Started | Submit iOS by Feb 26                                                       |
+| W9   | Mar 1–7   | Hardening, runbook drills                 | Not Started |                                                                            |
+| W10  | Mar 8–14  | Release candidate, go/no-go               | Not Started |                                                                            |
+| W11  | Mar 15–21 | **Public launch Mar 16**                  | Not Started |                                                                            |
+| W12  | Mar 22–28 | Hypercare                                 | Not Started | Mar 29–Apr 4 is buffer. Holi is about Mar 22, Nepali New Year about Apr 14 |
 
 ## Week by week
 
-### W0 — Long-lead items (Sep 18–20)
+### W0 — Long-lead items (Jan 1–3)
 
 - [ ] **You:** Register `nepally.us`. Point DNS at Vercel when W1 starts.
 - [ ] **You:** Enroll in the Apple Developer Program as an individual ($99/yr).
@@ -129,9 +128,10 @@ Only one week is `In Progress` at a time. Update the row when a week starts and 
   - whether you owe sales tax on advertising in TX, GA, NY or CA
 - [ ] **You:** Register a DMCA designated agent with the US Copyright Office. Registration is only one condition for DMCA safe harbor. `/terms` also needs a notice-and-takedown process and a repeat-infringer policy.
 - [ ] **You:** Create `support@nepally.us`. Free forwarding to Gmail (Cloudflare Email Routing) is enough to start.
+- [ ] **You:** Decide whether the GitHub repository stays public. If it does, turn on a ruleset for `master`, secret scanning and Dependabot, then revisit the [Actions budget ADR](../../decisions/2026-09-19-ci-actions-minute-budget.md), which assumes a private repo. If not, make it private again.
 - [ ] **You:** Get the Census and HUD API keys that `npm run seed:metro` needs (`scripts/.env.example` lists where to register).
 
-### W1 — Production environment (Sep 21–27)
+### W1 — Production environment (Jan 4–10)
 
 - [ ] **You + Code:** Create the production Supabase project (`nepally-prod`, us-west-2). You approve the cost; Claude creates it through MCP.
 - [x] **Code:** Reconcile staging first (2026-09-25):
@@ -191,7 +191,7 @@ Only one week is `In Progress` at a time. Update the row when a week starts and 
 
   The mobile plan's "Decisions (Resolved)" section stays readable in the archive.
 
-### W2 — Observability (Sep 28–Oct 4)
+### W2 — Observability (Jan 11–17)
 
 See [Monitoring](#monitoring) for the full spec.
 
@@ -210,13 +210,13 @@ See [Monitoring](#monitoring) for the full spec.
 - [ ] **Code:** Alert when the account purge falls behind: a failed `purge-deleted-accounts` run in `cron.job_run_details`, a `failed` count above 0 in the function's summary, or any account more than 2 days past its `deletion_scheduled_for`. Nothing else notices, and the privacy policy promises removal within 30 days (see [account-deletion.md](../../product/features/account-deletion.md#when-within-30-days-holds)).
 - [ ] **Code:** Update `/privacy` to name Sentry and PostHog.
 
-### W3 — Store compliance (Oct 5–11)
+### W3 — Store compliance (Jan 18–24)
 
 - [x] **Code:** In-app account deletion (web + mobile Settings). Done 2026-10-02 in PRs #111–#115, migrations `048`–`052`. What it does today: [account-deletion.md](../../product/features/account-deletion.md). The spec and plan are archived.
   - The purge deletes the auth user, which takes the member's own rows with it, plus their storage objects and the copies of their words in other members' notifications and chat previews. Nothing is anonymized.
   - Also a public web page where people can ask for deletion without the app: `/delete-account`. Once `nepally.us` is live, put `https://nepally.us/delete-account` in the Play Console's data-deletion field (App content → Data safety).
 - [ ] **You + Code:** Account deletion checks, carried over from the archived [plan](../../archive/plans/2026-09-28-account-deletion.md) (Tasks 2.7, 2.9, 3.21 and 4.11):
-  - **You:** set the purge secrets on staging by the runbook in [supabase-setup.md](../../architecture/supabase-setup.md#account-purge-secrets-once-per-environment). As of 2026-10-02 the hourly job still fails there with a null URL, so no account has ever been purged.
+  - **You:** set the purge secrets on staging by the runbook in [supabase-setup.md](../../architecture/supabase-setup.md#account-purge-secrets-once-per-environment). As of 2026-12-31 the hourly job still fails there with a null URL, so no account has ever been purged.
   - **Code:** then run `npm run test:security:account-purge` and `npm run test:security:account-deletion` against staging. Both must exit 0. The purge check is the first real end-to-end purge.
     - It refuses any project but staging. Never point it at production.
     - It purges **every** due staging account, including test accounts left past their date by the manual checks below. Run it before them, or restore those accounts first.
@@ -242,6 +242,7 @@ See [Monitoring](#monitoring) for the full spec.
   - the `promote` action in `MarketplaceHomeScreen`'s menu
   - the Promote button in `ListingDetailScreen`
   - the Promote action in `MyListingsScreen`
+- [ ] **You + Code:** Decide on Expo SDK 58 before the first store build. Upgrading now clears most of the remaining npm advisories and keeps the store version of Expo Go working for development. Upgrading during the closed test means repeating the device checks.
 - [ ] **You + Code:** `eas init`, then EAS credentials and env.
 - [ ] **Code:** Set up EAS Update: `npx expo install expo-updates`, then `eas update:configure` (writes `updates.url` and the `runtimeVersion` policy). Commit both. Every OTA step in this plan depends on it.
 - [ ] **You + Code:** Validate push delivery end to end (NOTIF-02):
@@ -249,10 +250,10 @@ See [Monitoring](#monitoring) for the full spec.
   - a desktop browser through web push. The prod VAPID keys are set: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` in Vercel, the private key as a `send-push-notification` secret. Check the permission prompt, that the subscription is saved, and that delivery arrives.
 - [ ] **You + Code:** Validate Google sign-in in store builds (AUTH-01).
 
-### W4 — Mobile polish, builds, closed test (Oct 12–18)
+### W4 — Mobile polish, builds, closed test (Jan 25–31)
 
 - [ ] **Code:** Replace the Home search "Coming Soon" with the shared search API (`037`/`038` already power web search) (UX-02).
-  - Land web UI overhaul PR 3c (search follow-ups) first. It fixes the shared API's page totals and query truncation, so mobile does not need the workarounds web uses.
+  - The shared API's page totals and query truncation are already fixed (PR #79), so mobile does not need the workarounds web used.
 - [ ] **Code:** Chat avatars open the public profile instead of "Coming Soon" (UX-01).
 - [ ] **Code:** Mobile reliability (mobile plan Step 2):
   - realtime channel cleanup on remount
@@ -260,11 +261,11 @@ See [Monitoring](#monitoring) for the full spec.
   - `LocationContext` update races
   - Check each against current code first; the React Compiler cleanup (#71) rewrote many of these effects.
 - [ ] **Code:** "Report a problem" in Settings on web and mobile (Sentry User Feedback, which attaches the user id, app version, platform and replay).
-- [ ] **Code:** EAS production builds. Also: TestFlight internal testing, and the Play closed-testing track with the W0 testers. **The 14-day clock must start by Oct 18.**
+- [ ] **Code:** EAS production builds. Also: TestFlight internal testing, and the Play closed-testing track with the W0 testers. **The 14-day clock must start by Jan 31.**
 
-### W5 — Web feed polish, payments live, listings (Oct 19–25)
+### W5 — Payments live, listings (Feb 1–7)
 
-- [ ] **Code:** Web UI overhaul PR 4 (feed + post detail).
+- [x] **Code:** Web UI overhaul PR 4 (feed + post detail). Done 2026-09-20 (#80, #81).
 - [ ] **You:** Activate the Stripe account (individual/sole proprietor). Switch to live keys and register the live webhook for `stripe-webhook`.
 - [ ] **Code:** Make one real live purchase of each tier on the web and refund it.
   - Confirm each placement renders on web and mobile, and that the hourly `expire-paid-promotions` job (migration `046`) ends it.
@@ -272,15 +273,15 @@ See [Monitoring](#monitoring) for the full spec.
 - [ ] **You:** Store listings: name, subtitle, description, keywords, screenshots (phone sizes for both stores), support URL, privacy URL. Also Apple privacy labels and the Google data-safety form (must include Sentry, PostHog, Stripe).
 - [ ] **You:** Line up a metro champion for DFW and one for New York. Seed both markets.
 
-### W6 — Beta wave 1: DFW + New York (Oct 26–Nov 1)
+### W6 — Beta wave 1: DFW + New York (Feb 8–14)
 
-- [ ] **You:** Invite 30–50 people across the two markets (friends, community organizations, Tihar event organizers). Web plus TestFlight/Play builds.
+- [ ] **You:** Invite 30–50 people across the two markets (friends, community organizations, Holi and Nepali New Year event organizers). Web plus TestFlight/Play builds.
 - [ ] **You + Code:** Daily triage (see [Support](#support-and-incident-operations)). Fix P0/P1 issues the same day.
-- [ ] **You:** Apply for Play production access when the 14-day test ends (about Nov 1). Google can take several days to review.
+- [ ] **You:** Apply for Play production access when the 14-day test ends (about Feb 14). Google can take several days to review.
 
-### W7 — Beta fixes, web create flows (Nov 2–8)
+### W7 — Beta fixes, mobile accessibility (Feb 15–21)
 
-- [ ] **Code:** Web UI overhaul PR 5 (create flows).
+- [x] **Code:** Web UI overhaul PR 5 (create flows). Done 2026-09-21 (#83).
 - [ ] **Code:** Beta fixes from Sentry, feedback and the funnel dashboard.
 - [ ] **Code:** Mobile UX and accessibility baseline (mobile plan Step 3):
   - touch targets on icon-only actions
@@ -288,13 +289,13 @@ See [Monitoring](#monitoring) for the full spec.
   - screen-reader labels on inputs and navigation
 - [ ] **You:** Metro champions and seed content for Atlanta, Houston, the Bay Area and Los Angeles.
 
-### W8 — Beta wave 2 and App Store submission (Nov 9–15)
+### W8 — Beta wave 2 and App Store submission (Feb 22–28)
 
 - [ ] **You:** Open the beta to the other four markets.
-- [ ] **You:** **Submit iOS 1.0 to App Review by Nov 13.** That leaves room for two rejection rounds before Dec 1. Give App Review a test account and notes covering reporting, blocking, moderation and account deletion (guideline 1.2 for user-generated content). The test account must be verified (Trust Level 1): Level 0 members can't report, by decision on 2026-09-27.
+- [ ] **You:** **Submit iOS 1.0 to App Review by Feb 26.** That leaves room for two rejection rounds before Mar 16. Give App Review a test account and notes covering reporting, blocking, moderation and account deletion (guideline 1.2 for user-generated content). The test account must be verified (Trust Level 1): Level 0 members can't report, by decision on 2026-09-27.
 - [ ] **You:** Final legal text from the lawyer is live on the site.
 
-### W9 — Hardening and drills (Nov 16–22)
+### W9 — Hardening and drills (Mar 1–7)
 
 - [ ] **Code:** Write `docs/guides/operations-runbook.md` (see [Runbook](#runbook-contents)) and add it to `docs/INDEX.md` in the same commit.
 - [ ] **You + Code:** Rehearse each rollback once:
@@ -310,17 +311,17 @@ See [Monitoring](#monitoring) for the full spec.
   - Weekly Supabase advisors check on both projects.
 - [ ] **Code:** Coverage gates for notifications, moderation and the auth lifecycle (TEST-01), plus the mobile plan's missing critical tests and full validation pass (Step 5).
 
-### W10 — Release candidate (Nov 23–29)
+### W10 — Release candidate (Mar 8–14)
 
 - [ ] **Code:** Freeze features. Only P0/P1 fixes from here.
-- [ ] **You:** Run the [go/no-go checklist](#gono-go-checklist) on Nov 27–28.
+- [ ] **You:** Run the [go/no-go checklist](#gono-go-checklist) on Mar 12–13.
 
-### W11 — Public launch (Nov 30–Dec 6)
+### W11 — Public launch (Mar 15–21)
 
-- [ ] **You:** Launch on Tuesday Dec 1. Announce through community organizations, local Nepali associations, and Facebook/WhatsApp groups in each market.
+- [ ] **You:** Launch on Tuesday Mar 16. Announce through community organizations, local Nepali associations, and Facebook/WhatsApp groups in each market.
 - [ ] **You:** Watch the dashboards twice a day. Treat any signup-funnel drop as P0.
 
-### W12 — Hypercare (Dec 7–13)
+### W12 — Hypercare (Mar 22–28)
 
 - [ ] **You + Code:** Fix what launch surfaced. Hold the first weekly review, then decide what goes first after launch.
 - [ ] **Code:** Refresh `README.md` and the roadmap's Phase 1 status to match what launched (DOC-01).
@@ -417,7 +418,7 @@ Track work as GitHub issues labelled `p0`–`p3`.
 
 - Daily: two 20-minute triage windows, in this order: Sentry → moderation queue → inbox → dashboard. Outside them, only P0 alerts interrupt.
 - Weekly (1 hour): metrics review, top issues become next week's work, check this tracker.
-- Moderation: auto-hide at three reports already exists. Vetted champions hold the (global) moderator role, and the Emergency alert reaches all of them.
+- Moderation: auto-hide at 100 reports already exists (migration 047). Vetted champions hold the (global) moderator role, and the Emergency alert reaches all of them.
 
 ### Runbook contents
 
@@ -466,8 +467,8 @@ Track work as GitHub issues labelled `p0`–`p3`.
 
 | Risk                               | Mitigation                                                                                                         |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| App Review rejects 1.0             | Submit by Nov 13; review notes for UGC, deletion and Apple sign-in; web and Android launch regardless (Decision 5) |
-| Play production access delayed     | Start the closed test by Oct 18; recruit extra testers                                                             |
+| App Review rejects 1.0             | Submit by Feb 26; review notes for UGC, deletion and Apple sign-in; web and Android launch regardless (Decision 5) |
+| Play production access delayed     | Start the closed test by Jan 31; recruit extra testers                                                             |
 | Empty feeds in six markets         | Two beta waves, metro champions, seed content before each wave                                                     |
 | One person on call                 | Few, loud alerts; two daily windows; kill switches; volunteer moderators                                           |
 | Moderator role is global           | Give it only to vetted people; metro scoping after launch                                                          |
@@ -508,7 +509,7 @@ All five steps of [`mobile-usability-security-hardening.md`](mobile-usability-se
 - Mobile promotion purchases (link out or IAP through RevenueCat). The current in-app PaymentIntent flow is removed or rebuilt.
 - Metro-scoped moderator roles.
 - Premium subscription purchase flow (`is_premium` is only a flag today).
-- Web UI overhaul PRs 6–10.
+- Web UI overhaul follow-ups and Mantine 9 (listed in the archived [plan](../../archive/plans/2026-09-14-web-ui-overhaul.md)).
 - Trust-level admin tools (Level 2 grants) and platform stats in `/moderation`. Use SQL and PostHog until then.
 - pgTAP negative-case RLS tests (SEC-06); shared metro lookup (ARCH-01).
 - Mobile proactive enhancements: realtime over polling, post-draft recovery, contextual nudges (mobile plan Step 4).
