@@ -163,7 +163,7 @@ export default function AddLocationScreen() {
                 <Text style={styles.emptyText}>
                   No metro areas found for &quot;{query}&quot;
                 </Text>
-              ) : null
+              ) : undefined
             }
             keyboardShouldPersistTaps="handled"
           />

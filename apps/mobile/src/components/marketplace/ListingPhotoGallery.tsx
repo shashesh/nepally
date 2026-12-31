@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { Image } from 'expo-image';
 import type { Galeria as GaleriaComponent, GaleriaViewProps } from '@nandorojo/galeria';
 import { isExpoGo } from '../../utils/isExpoGo';
@@ -33,7 +33,7 @@ const Galeria = loadGaleria();
  * full screen, where they can be pinch-zoomed, swiped through and swiped away.
  */
 export function ListingPhotoGallery({ photos, width, height }: ListingPhotoGalleryProps) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
   // New photos (after an edit, say) start the carousel over, and its key
   // remounts it at the first photo, so the count never reads "3 / 1".

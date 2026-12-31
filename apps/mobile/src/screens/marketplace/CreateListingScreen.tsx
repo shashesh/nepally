@@ -3,7 +3,6 @@ import {
   View,
   Text,
   ScrollView,
-  TextInput,
   TouchableOpacity,
   Alert,
   ActivityIndicator,
@@ -12,6 +11,8 @@ import {
   Platform,
   AccessibilityInfo,
   type LayoutChangeEvent,
+  type ScrollViewInstance,
+  type TextInputInstance,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackActions, useNavigation, usePreventRemove, useRoute } from '@react-navigation/native';
@@ -152,16 +153,16 @@ export default function CreateListingScreen() {
   // Saved and newly picked photos in display order; the first is the cover.
   const [photos, setPhotos] = useState<ListingPhoto[]>([]);
 
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const fieldYRef = useRef<Partial<Record<FormField, number>>>({});
-  const titleRef = useRef<TextInput>(null);
-  const descriptionRef = useRef<TextInput>(null);
-  const priceRef = useRef<TextInput>(null);
-  const businessNameRef = useRef<TextInput>(null);
-  const addressRef = useRef<TextInput>(null);
-  const websiteRef = useRef<TextInput>(null);
-  const phoneRef = useRef<TextInput>(null);
-  const emailRef = useRef<TextInput>(null);
+  const titleRef = useRef<TextInputInstance>(null);
+  const descriptionRef = useRef<TextInputInstance>(null);
+  const priceRef = useRef<TextInputInstance>(null);
+  const businessNameRef = useRef<TextInputInstance>(null);
+  const addressRef = useRef<TextInputInstance>(null);
+  const websiteRef = useRef<TextInputInstance>(null);
+  const phoneRef = useRef<TextInputInstance>(null);
+  const emailRef = useRef<TextInputInstance>(null);
   // A save carries on if the member leaves mid-way; once the screen is gone it
   // mustn't show alerts over wherever they went.
   const mountedRef = useRef(true);
@@ -292,7 +293,7 @@ export default function CreateListingScreen() {
     if (y !== undefined) {
       scrollRef.current?.scrollTo({ y: Math.max(0, y - SCROLL_MARGIN), animated: true });
     }
-    const inputs: Partial<Record<FormField, React.RefObject<TextInput | null>>> = {
+    const inputs: Partial<Record<FormField, React.RefObject<TextInputInstance | null>>> = {
       title: titleRef,
       description: descriptionRef,
       price: priceRef,

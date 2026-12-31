@@ -313,7 +313,7 @@ export default function MessageThreadScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
 
       {/* Header */}
       <View style={styles.header}>
@@ -473,7 +473,7 @@ export default function MessageThreadScreen() {
               flatListRef.current?.scrollToEnd({ animated: false });
             }}
             ListEmptyComponent={
-              isPartnerPurged ? null : (
+              isPartnerPurged ? undefined : (
                 <View style={styles.threadStateContainer}>
                   <Text style={styles.threadStateText}>No messages yet. Say hello!</Text>
                 </View>

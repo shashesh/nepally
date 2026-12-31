@@ -355,7 +355,7 @@ describe('ListingDetailScreen', () => {
     let openURL: jest.SpyInstance;
 
     beforeEach(() => {
-      openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+      openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     });
 
     afterEach(() => {
@@ -551,7 +551,7 @@ describe('ListingDetailScreen', () => {
   });
 
   it("shares the listing's web page", async () => {
-    const shareSpy = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+    const shareSpy = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     const screen = render(<ListingDetailScreen />);
     await waitFor(() => {
       expect(screen.getByLabelText('Share listing')).toBeTruthy();

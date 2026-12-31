@@ -101,7 +101,7 @@ export function ListingStrip({
               <Ionicons name="arrow-forward" size={32} color={colors.primary.main} />
               <Text style={styles.showAllText}>Show All</Text>
             </TouchableOpacity>
-          ) : null
+          ) : undefined
         }
         contentContainerStyle={styles.listContent}
         showsHorizontalScrollIndicator={false}

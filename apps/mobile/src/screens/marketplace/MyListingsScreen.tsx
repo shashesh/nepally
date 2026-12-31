@@ -379,7 +379,7 @@ export default function MyListingsScreen() {
         ListHeaderComponent={
           error && listings.length > 0 ? (
             <MarketplaceErrorState message={error} onRetry={reloadListings} compact />
-          ) : null
+          ) : undefined
         }
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.primary.main]} />

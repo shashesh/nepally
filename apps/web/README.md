@@ -4,7 +4,7 @@ This is the web application for Nepally, built with Next.js and React.
 
 ## Tech Stack
 
-- **React:** 19.2.3
+- **React:** 19.3.0
 - **Next.js:** 16.5.3 (Turbopack)
 - **TypeScript:** 6.0+
 - **Backend:** Supabase
@@ -26,7 +26,7 @@ npm run build
 npm start
 ```
 
-> **Note:** React is pinned to exactly **19.2.3** across the monorepo (root `overrides`) because React Native 0.86.3 requires an exact React match. Do not bump React independently — it moves only with an Expo SDK upgrade. See [TECH-VERSIONS.md](../../TECH-VERSIONS.md).
+> **Note:** React is pinned to exactly **19.3.0** across the monorepo (root `overrides`) because React Native 0.88.2 requires an exact React match. Do not bump React independently — it moves only with an Expo SDK upgrade. See [TECH-VERSIONS.md](../../TECH-VERSIONS.md).
 
 ## Project Structure
 

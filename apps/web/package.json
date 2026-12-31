@@ -32,8 +32,8 @@
     "postcss": "^8.4.31",
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
@@ -42,8 +42,8 @@
     "@testing-library/react": "^16.2.0",
     "@types/culori": "^4.0.1",
     "@types/node": "^24.13.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "culori": "^4.0.2",
     "eslint": "^10.10.0",

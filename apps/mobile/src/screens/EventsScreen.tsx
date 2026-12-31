@@ -162,7 +162,7 @@ export default function EventsScreen() {
           ListHeaderComponent={renderHeader}
           ListEmptyComponent={
             // While more pages may hold a match, the list isn't empty yet.
-            feed.hasMore || feed.loadingMore || feed.loadMoreError ? null : (
+            feed.hasMore || feed.loadingMore || feed.loadMoreError ? undefined : (
               <View style={styles.emptyState}>
                 <Text style={styles.emptyIcon}>📅</Text>
                 <Text style={styles.emptyTitle}>{getEmptyTitle()}</Text>
@@ -190,7 +190,7 @@ export default function EventsScreen() {
                   <Text style={styles.retryText}>Retry</Text>
                 </TouchableOpacity>
               </View>
-            ) : null
+            ) : undefined
           }
         />
       )}

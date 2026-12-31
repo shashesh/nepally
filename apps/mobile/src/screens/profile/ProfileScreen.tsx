@@ -12,6 +12,7 @@ import {
   Dimensions,
   Animated,
   useAnimatedValue,
+  type ViewInstance,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
@@ -65,7 +66,7 @@ export function ProfileScreen() {
   const [metroName, setMetroName] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuAnchor, setMenuAnchor] = useState<{ top: number; right: number }>({ top: 0, right: 0 });
-  const menuButtonRef = useRef<View>(null);
+  const menuButtonRef = useRef<ViewInstance>(null);
   const [activeTab, setActiveTab] = useState<'posts' | 'listings' | 'saved' | 'about'>('posts');
   const [userPosts, setUserPosts] = useState<Post[]>([]);
   const [savedPosts, setSavedPosts] = useState<Post[]>([]);
@@ -387,7 +388,7 @@ export function ProfileScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+      <StatusBar barStyle="dark-content" />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.topBar}>
           <Text style={styles.pageTitle}>Profile</Text>

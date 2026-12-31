@@ -46,7 +46,7 @@ It is monitored and supported by one person. Every kind of failure has a rehears
 - **Monitoring:** no error tracking or analytics in any app.
 - **Staging migrations:** `001`–`052` are applied, and the tracker matches the repo.
 - **Account purge:** the hourly `purge-deleted-accounts` job has failed on every run on staging (2,206 times), because its secrets are not set. No account is waiting to be purged. The fix is the first check in W3.
-- **Dependencies:** `npm audit` listed 53 advisories, 4 of them critical. PR #118 clears the critical ones. Most of the rest need Expo SDK 58.
+- **Dependencies:** `npm audit` listed 53 advisories, 4 of them critical. PR #118 cleared the critical ones. The rest are in build, test and lint tooling and wait on upstream releases; Expo SDK 58 does not clear them (see [TECH-VERSIONS.md](../../../TECH-VERSIONS.md)).
 - **Repository:** public on GitHub (it was private in September). `master` has no ruleset, and secret scanning and Dependabot are off. A pattern scan of the git history found no real secrets.
 - **Mobile builds:**
   - `apps/mobile/app.json` has no EAS project id (`eas init` not run), so push tokens cannot register in store builds.
@@ -242,7 +242,7 @@ See [Monitoring](#monitoring) for the full spec.
   - the `promote` action in `MarketplaceHomeScreen`'s menu
   - the Promote button in `ListingDetailScreen`
   - the Promote action in `MyListingsScreen`
-- [ ] **You + Code:** Decide on Expo SDK 58 before the first store build. Upgrading now clears most of the remaining npm advisories and keeps the store version of Expo Go working for development. Upgrading during the closed test means repeating the device checks.
+- [ ] **You + Code:** Move to Expo SDK 58 before the first store build, so the closed test does not have to repeat the device checks. The code is done; the device checks left are in the [migration plan](2026-12-31-expo-sdk-58-migration.md).
 - [ ] **You + Code:** `eas init`, then EAS credentials and env.
 - [ ] **Code:** Set up EAS Update: `npx expo install expo-updates`, then `eas update:configure` (writes `updates.url` and the `runtimeVersion` policy). Commit both. Every OTA step in this plan depends on it.
 - [ ] **You + Code:** Validate push delivery end to end (NOTIF-02):
