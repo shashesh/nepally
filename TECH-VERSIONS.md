@@ -168,11 +168,11 @@ This document serves as the single source of truth for all technology versions u
 
 These are intentionally held and should be done as dedicated efforts:
 
-| Upgrade                   | Blocked by / Reason                                                                                                                                                                                                                             |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Expo SDK 58**           | Major upgrade, needs its own PR and a device check. The npm advisories left after the 2026-12-31 security bump (`glob` and `minimatch` in the Expo CLI, `parse5` in jest-expo's jsdom) are fixed only there; they sit in build and test tooling |
-| **Mantine 9**             | Unblocked by React 19.2.3; ships as its own PR after the web UI overhaul (see that plan's "After the overhaul — Mantine 9")                                                                                                                     |
-| **jest / @types/jest 30** | jest-expo 57 still depends on jest 29 (`babel-jest`, `@jest/globals` `^29.2.1`); moves when a jest-expo release does                                                                                                                            |
+| Upgrade                   | Blocked by / Reason                                                                                                                                                                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expo SDK 58**           | Major upgrade, needs its own PR and a device check. The npm advisories left after the 2026-12-31 security bump (`glob` and `minimatch` in the Expo CLI, `parse5` in jest-expo's jsdom) are fixed only there; they sit in build and test tooling. Four low ones in `markdownlint-cli2` (`katex`) have no fix yet |
+| **Mantine 9**             | Unblocked by React 19.2.3; ships as its own PR after the web UI overhaul (see that plan's "After the overhaul — Mantine 9")                                                                                                                                                                                     |
+| **jest / @types/jest 30** | jest-expo 57 still depends on jest 29 (`babel-jest`, `@jest/globals` `^29.2.1`); moves when a jest-expo release does                                                                                                                                                                                            |
 
 ## Version Update Policy
 

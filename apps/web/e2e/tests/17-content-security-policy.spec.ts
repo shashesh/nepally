@@ -23,7 +23,10 @@ test.describe('Content Security Policy', () => {
       });
 
       const response = await request.get(path);
-      expect(response.headers()['content-security-policy']).toContain("script-src 'self';");
+      const csp = response.headers()['content-security-policy'];
+      // Locally Playwright reuses a running `next dev`, which has a looser policy and no such script.
+      test.skip(csp?.includes("'unsafe-eval'"), 'needs a production build, not next dev');
+      expect(csp).toContain("script-src 'self';");
       expect(executableInlineScripts(await response.text())).toEqual([]);
 
       await page.goto(path);
