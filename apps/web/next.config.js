@@ -14,6 +14,14 @@ const nextConfig = {
     root: path.join(__dirname, '..', '..'),
   },
 
+  experimental: {
+    // On by default as of Next.js 16.5, this puts an inline <script> that starts
+    // Turbopack in every page. Our CSP (script-src 'self') blocks inline scripts,
+    // so no page would get past its loading spinner in production.
+    // See docs/architecture/web-security-headers.md.
+    turbopackSharedRuntime: false,
+  },
+
   // Only treat *.page.tsx/ts/jsx/js files as Next.js routes.
   // This prevents colocated *.test.tsx files in src/pages/ from being
   // picked up as routes during `next build`.
