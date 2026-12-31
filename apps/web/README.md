@@ -5,7 +5,7 @@ This is the web application for Nepally, built with Next.js and React.
 ## Tech Stack
 
 - **React:** 19.2.3
-- **Next.js:** 16.2.7 (Turbopack)
+- **Next.js:** 16.5.3 (Turbopack)
 - **TypeScript:** 6.0+
 - **Backend:** Supabase
 - **Styling:** CSS Modules

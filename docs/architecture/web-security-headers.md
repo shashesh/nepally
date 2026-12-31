@@ -1,6 +1,6 @@
 # Web Security Headers
 
-**Last updated:** 2026-09-25
+**Last updated:** 2026-12-31
 **Applies to:** `apps/web` only.
 
 Every response from the web app carries a fixed set of security headers. They are built in `apps/web/src/lib/securityHeaders.cjs` and applied to every path by `headers()` in `apps/web/next.config.js`. The unit tests are in `securityHeaders.test.ts`, next to the module.
@@ -34,6 +34,8 @@ Every response from the web app carries a fixed set of security headers. They ar
 The Supabase origin comes from `NEXT_PUBLIC_SUPABASE_URL` at build time, so each environment allows only its own project. If the variable is missing or malformed, Supabase is left out and every Supabase call fails loudly. The build still succeeds.
 
 **No inline scripts.** The Pages Router emits only external chunks plus the `__NEXT_DATA__` JSON block, and a `type="application/json"` script is not executed, so CSP does not block it. That is why `script-src` needs neither `'unsafe-inline'` nor a nonce. Adding an inline `<script>` (for example Mantine's `ColorSchemeScript`, or `next/script` with inline code) breaks in production. Either move it into a file under `public/` or switch to a nonce-based policy.
+
+**Turbopack's shared runtime is off for the same reason.** Next.js turned `experimental.turbopackSharedRuntime` on by default, which puts a different inline startup script in every page. With our policy that leaves the whole site on its loading spinner, in production builds only. `next.config.js` sets it to `false`. After a Next.js upgrade, run the web E2E suite: `e2e/tests/17-content-security-policy.spec.ts` fails if a page has an inline script or the browser reports a CSP violation.
 
 **Vercel preview deployments** inject the Vercel toolbar from `vercel.live`, which this policy blocks. The toolbar is missing on previews; the app itself works.
 

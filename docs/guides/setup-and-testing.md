@@ -218,7 +218,7 @@ npm run dev
 **You should see:**
 
 ```text
-   ▲ Next.js 16.2.7 (Turbopack)
+   ▲ Next.js 16.5.3 (Turbopack)
    - Local:        http://localhost:3000
    - Ready in 2.3s
 ```

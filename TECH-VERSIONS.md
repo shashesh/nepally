@@ -1,6 +1,6 @@
 # Nepally Technology Versions
 
-**Last Updated:** 2026-09-28
+**Last Updated:** 2026-12-31
 
 This document serves as the single source of truth for all technology versions used in the Nepally project.
 
@@ -18,7 +18,7 @@ This document serves as the single source of truth for all technology versions u
 | Package                            | Version  | Notes                                                                       |
 | ---------------------------------- | -------- | --------------------------------------------------------------------------- |
 | **react-native**                   | 0.86.3   | Ships with Expo SDK 57                                                      |
-| **expo**                           | ~57.0.23 | Latest stable (SDK 57)                                                      |
+| **expo**                           | ~57.0.23 | SDK 57; SDK 58 is out (see Deferred Upgrades)                               |
 | **@react-navigation/native**       | 7.x      | Navigation library                                                          |
 | **@react-navigation/bottom-tabs**  | 7.x      | Tab navigation                                                              |
 | **@react-navigation/native-stack** | 7.x      | Stack navigation                                                            |
@@ -28,7 +28,7 @@ This document serves as the single source of truth for all technology versions u
 
 | Package                                                              | Version | Notes                                                                                                                                                                                                |
 | -------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **next**                                                             | 16.3.x  | Turbopack; works with React 19.2.3                                                                                                                                                                   |
+| **next**                                                             | 16.5.x  | Turbopack; works with React 19.2.3                                                                                                                                                                   |
 | **eslint-config-next**                                               | 16.x    | Flat config, exported as a config array; requires ESLint >= 9                                                                                                                                        |
 | **@mantine/core / hooks / form / notifications / modals / dropzone** | 8.3.x   | All on one version; 9.x is unblocked by React 19.2.3 but ships as its own PR (see Deferred Upgrades). `dropzone` arrived with the web UI overhaul's `ImageUploader` and pulls in `react-dropzone` 15 |
 
@@ -36,7 +36,7 @@ This document serves as the single source of truth for all technology versions u
 
 | Package        | Version | Notes                                                                           |
 | -------------- | ------- | ------------------------------------------------------------------------------- |
-| **typescript** | 7.0.x   | Shared across monorepo; installed side by side with 6.0 (see Development Tools) |
+| **typescript** | 7.1.x   | Shared across monorepo; installed side by side with 6.0 (see Development Tools) |
 | **zod**        | 4.x     | Schema validation                                                               |
 
 ## Backend & Services
@@ -51,20 +51,20 @@ This document serves as the single source of truth for all technology versions u
 
 ## Development Tools
 
-| Tool                       | Version | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TypeScript**             | 7.0.x   | Type checking. TS 7 is installed as the npm alias `@typescript/native` → `typescript@^7`. The `typescript` package name is aliased to `@typescript/typescript6` (6.0.x) because 7.0 ships no JS compiler API, and typescript-eslint and the Expo CLI still `require('typescript')`. That wrapper hoists real TypeScript 6 into the root `node_modules`, and its `tsc` bin collides with TS 7's, so the `type-check`/`build`/`dev` scripts call `node ../../node_modules/@typescript/native/bin/tsc` directly. Use `npm run type-check`, not a bare `npx tsc` (which may be 6.0). `next build` type-checks with `tsc6`. Drop both aliases and restore plain `tsc` once those tools support TS 7 (expected with 7.1). |
-| **ESLint**                 | 10.x    | Linting, flat config (`eslint.config.mjs`). 8 and 9 are both EOL                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Prettier**               | 3.x     | Code and Markdown formatting                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **eslint-config-prettier** | 10.x    | Disables formatting-related ESLint rules                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| **markdownlint-cli2**      | 0.23.x  | Markdown lint (`npm run lint:md`, `.markdownlint-cli2.jsonc`); extends markdownlint's Prettier style                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Tool                       | Version | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| -------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **TypeScript**             | 7.1.x   | Type checking. TS 7 is installed as the npm alias `@typescript/native` → `typescript@^7`. The `typescript` package name is aliased to `@typescript/typescript6` (6.0.x) because typescript-eslint (peer range `<6.1.0`) and the Expo CLI still `require('typescript')`. That wrapper hoists real TypeScript 6 into the root `node_modules`, and its `tsc` bin collides with TS 7's, so the `type-check`/`build`/`dev` scripts call `node ../../node_modules/@typescript/native/bin/tsc` directly. Use `npm run type-check`, not a bare `npx tsc` (which may be 6.0). `next build` type-checks with `tsc6`. Drop both aliases and restore plain `tsc` once those tools support TS 7 (typescript-eslint 8.79 does not yet, checked 2026-12-31). |
+| **ESLint**                 | 10.x    | Linting, flat config (`eslint.config.mjs`). 8 and 9 are both EOL                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Prettier**               | 3.x     | Code and Markdown formatting                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **eslint-config-prettier** | 10.x    | Disables formatting-related ESLint rules                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **markdownlint-cli2**      | 0.25.x  | Markdown lint (`npm run lint:md`, `.markdownlint-cli2.jsonc`); extends markdownlint's Prettier style                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 ## Testing Stack
 
 | Tool                              | Version | Location            | Notes                                                                                 |
 | --------------------------------- | ------- | ------------------- | ------------------------------------------------------------------------------------- |
-| **vitest**                        | ^4.1.8  | Root / web / shared | Unit test runner for web and shared                                                   |
-| **@vitest/coverage-v8**           | ^4.1.8  | Root                | Coverage provider for Vitest                                                          |
+| **vitest**                        | ^4.1.12 | Root / web / shared | Unit test runner for web and shared                                                   |
+| **@vitest/coverage-v8**           | ^4.1.12 | Root                | Coverage provider for Vitest                                                          |
 | **jest**                          | ^29.7.0 | apps/mobile         | Unit test runner for mobile (jest-expo 57 still depends on jest 29)                   |
 | **jest-expo**                     | ~57.0.5 | apps/mobile         | Expo preset for Jest                                                                  |
 | **@testing-library/react-native** | ^13.3.3 | apps/mobile         | Hook/component testing utilities                                                      |
@@ -87,8 +87,9 @@ This document serves as the single source of truth for all technology versions u
 
 - **Reason:** Next 16 (Turbopack) builds and runs cleanly against the pinned React 19.2.3 — the earlier 16.x build failures are resolved. Verified: production build of all routes, plus the full unit + E2E suites.
 - **Historical note:** The project previously pinned Next 15.5.12 because an early Next 16 + React 19 combination failed during build (`Cannot read properties of undefined (reading 'ReactCurrentDispatcher')`). That is no longer the case.
-- **Patch level:** on 16.3.x since 2026-09-10 (16.2.7 → 16.3.4, pulled in by in-range
-  security bumps). The exact version lives in the dependency table above — this heading
+- **Patch level:** on 16.5.x since 2026-12-31 (16.3.4 → 16.5.3, for security advisories
+  that cover every 16.x up to 16.4.4). The range floor is `^16.5.3`, so an install can't
+  resolve back to an affected version. The exact version lives in the dependency table above — this heading
   stays at the major so it does not go stale on every patch release.
 - **`eslint-config-next` moved to 16** alongside the ESLint 10 flat-config migration (2026-09-10).
 - **`apps/web/AGENTS.md` and `apps/web/CLAUDE.md` are generated, and committed on
@@ -167,10 +168,11 @@ This document serves as the single source of truth for all technology versions u
 
 These are intentionally held and should be done as dedicated efforts:
 
-| Upgrade                   | Blocked by / Reason                                                                                                         |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **Mantine 9**             | Unblocked by React 19.2.3; ships as its own PR after the web UI overhaul (see that plan's "After the overhaul — Mantine 9") |
-| **jest / @types/jest 30** | jest-expo 57 still depends on jest 29 (`babel-jest`, `@jest/globals` `^29.2.1`); moves when a jest-expo release does        |
+| Upgrade                   | Blocked by / Reason                                                                                                                                                                                                                             |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Expo SDK 58**           | Major upgrade, needs its own PR and a device check. The npm advisories left after the 2026-12-31 security bump (`glob` and `minimatch` in the Expo CLI, `parse5` in jest-expo's jsdom) are fixed only there; they sit in build and test tooling |
+| **Mantine 9**             | Unblocked by React 19.2.3; ships as its own PR after the web UI overhaul (see that plan's "After the overhaul — Mantine 9")                                                                                                                     |
+| **jest / @types/jest 30** | jest-expo 57 still depends on jest 29 (`babel-jest`, `@jest/globals` `^29.2.1`); moves when a jest-expo release does                                                                                                                            |
 
 ## Version Update Policy
 
@@ -231,7 +233,7 @@ This ensures React 19.2.3 is used throughout the entire monorepo, overriding any
   "dependencies": {
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "next": "^16.2.7"
+    "next": "^16.5.3"
   },
   "devDependencies": {
     "@types/react": "^19",
